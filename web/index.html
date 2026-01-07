@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exa-lite - Modern ls Replacement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">exa-lite</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#demo" class="nav-link">Demo</a>
+                <a href="#install" class="nav-link">Install</a>
+                <a href="https://github.com/ishechuan/exa-lite" target="_blank" class="nav-link nav-github">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-pulse"></span>
+                    <span>Written in Rust</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Modern</span>
+                    <span class="title-line title-gradient">ls Replacement</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A lightweight, feature-rich alternative to the traditional ls command.
+                    Built with Rust for performance, designed for developers.
+                </p>
+                <div class="hero-actions">
+                    <a href="#install" class="btn btn-primary">
+                        <span>Get Started</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#demo" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <span>See Demo</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">10x</div>
+                        <div class="stat-label">Faster</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Rust</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">MIT</div>
+                        <div class="stat-label">License</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-terminal">
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="btn-close"></span>
+                            <span class="btn-minimize"></span>
+                            <span class="btn-maximize"></span>
+                        </div>
+                        <div class="terminal-title">exa-lite</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line">
+                            <span class="prompt">$</span>
+                            <span class="command" id="typewriter"></span>
+                            <span class="cursor"></span>
+                        </div>
+                        <div class="terminal-output" id="terminal-output"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-subtitle">Everything you need for modern file listing</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Color-Coded Output</h3>
+                    <p class="feature-description">Beautiful color-coded file types with automatic terminal color detection and NO_COLOR support.</p>
+                    <div class="feature-visual">
+                        <div class="color-sample">
+                            <span style="color: #3498db;">📁 folder</span>
+                            <span style="color: #f39c12;">📄 rust</span>
+                            <span style="color: #2ecc71;">📄 script.sh</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Human Readable Sizes</h3>
+                    <p class="feature-description">File sizes displayed in human-readable format with automatic unit selection.</p>
+                    <div class="feature-visual">
+                        <div class="size-bar">
+                            <div class="size-item" style="width: 30%">
+                                <span>1.2 KiB</span>
+                            </div>
+                            <div class="size-item" style="width: 60%">
+                                <span>5.8 MiB</span>
+                            </div>
+                            <div class="size-item" style="width: 100%">
+                                <span>2.3 GiB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3 class="feature-title">Full Permissions</h3>
+                    <p class="feature-description">Complete Unix permission display including setuid, setgid, and sticky bits.</p>
+                    <div class="feature-visual">
+                        <code class="perm-display">-rwxr-xr-x</code>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3 class="feature-title">Symlink Support</h3>
+                    <p class="feature-description">Symbolic links with clear target indication and special icon display.</p>
+                    <div class="feature-visual">
+                        <div class="symlink-demo">
+                            <span>🔗 link →</span>
+                            <span>/target/path</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">Built with Rust for zero-cost abstractions and native performance.</p>
+                    <div class="feature-visual">
+                        <div class="speed-indicator">
+                            <div class="speed-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Filter by Type</h3>
+                    <p class="feature-description">Easily filter output to show only files, directories, or symlinks.</p>
+                    <div class="feature-visual">
+                        <div class="filter-demo">
+                            <span class="filter-tag active">All</span>
+                            <span class="filter-tag">Files</span>
+                            <span class="filter-tag">Dirs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Interactive Demo</h2>
+                <p class="section-subtitle">Experience the difference firsthand</p>
+            </div>
+            <div class="demo-container">
+                <div class="demo-terminal">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-buttons">
+                                <span class="btn-close"></span>
+                                <span class="btn-minimize"></span>
+                                <span class="btn-maximize"></span>
+                            </div>
+                            <div class="terminal-title">~/projects/exa-lite</div>
+                        </div>
+                        <div class="terminal-body demo-terminal-body" id="demo-terminal">
+                            <div class="terminal-output" id="demo-output"></div>
+                            <div class="terminal-line">
+                                <span class="prompt">$</span>
+                                <span class="cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-controls">
+                    <h4>Try these commands:</h4>
+                    <div class="command-buttons">
+                        <button class="cmd-btn" data-cmd="exa-lite">Basic listing</button>
+                        <button class="cmd-btn" data-cmd="exa-lite -r">Recursive mode</button>
+                        <button class="cmd-btn" data-cmd="exa-lite --filter dir">Directories only</button>
+                        <button class="cmd-btn" data-cmd="exa-lite --no-color">No colors</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Install Section -->
+    <section class="install" id="install">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Quick Install</h2>
+                <p class="section-subtitle">Get up and running in seconds</p>
+            </div>
+            <div class="install-methods">
+                <div class="install-card install-active" data-method="cargo">
+                    <div class="install-header">
+                        <h3>📦 Cargo</h3>
+                        <p>Install from crates.io</p>
+                    </div>
+                    <div class="install-command">
+                        <code>cargo install exa-lite</code>
+                        <button class="copy-btn" data-copy="cargo install exa-lite">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="install-card" data-method="source">
+                    <div class="install-header">
+                        <h3>🔨 From Source</h3>
+                        <p>Build from GitHub</p>
+                    </div>
+                    <div class="install-command">
+                        <code>git clone https://github.com/ishechuan/exa-lite && cd exa-lite && cargo install --path .</code>
+                        <button class="copy-btn" data-copy="git clone https://github.com/ishechuan/exa-lite && cd exa-lite && cargo install --path .">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">exa-lite</span>
+                    <p class="footer-tagline">Modern file listing for modern developers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#install">Installation</a>
+                        <a href="https://github.com/ishechuan/exa-lite/blob/main/README.md">Documentation</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>Community</h4>
+                        <a href="https://github.com/ishechuan/exa-lite">GitHub</a>
+                        <a href="https://github.com/ishechuan/exa-lite/issues">Issues</a>
+                        <a href="https://github.com/ishechuan/exa-lite/pulls">Pull Requests</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>Legal</h4>
+                        <a href="https://github.com/ishechuan/exa-lite/blob/main/LICENSE">MIT License</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built with ❤️ and Rust. © 2025 exa-lite</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

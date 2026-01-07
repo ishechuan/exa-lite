@@ -1,0 +1,16 @@
+[package]
+name = "exa-lite"
+version = "0.1.0"
+edition = "2024"
+description = "A fast ls alternative written in Rust"
+authors = ["exa-lite"]
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+thiserror = "1.0"
+unicode-width = "0.1"
+libc = "0.2"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.0"
